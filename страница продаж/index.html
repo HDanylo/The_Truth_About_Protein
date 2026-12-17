@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Белок без мифов</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, warm and confident, a science lesson you actually want
+   IDEA a string of coloured beads: protein as a necklace of amino acids, taken apart and restrung
+   PICTURE the course's own animation, large, in a phone frame; bead strings as dividers
+   COLOUR deep plum ground, bead colours as accents, coral buy button
+   TYPE Unbounded (display) + Manrope (text)
+   LAYOUT laptop: title + offer left, phone video right; phone: title, video, button, lessons */
+:root{color-scheme:light dark;--bg:light-dark(#fbf6f1,#1a1026);--ink:light-dark(#1d1330,#f6efff);--soft:light-dark(#5b4d70,#c9bde0);--card:light-dark(#ffffff,#24173a);--line:light-dark(#e6dcef,#3a2a55);--plum:#2a1640;--coral:#ff5a5f;--yellow:#ffd54a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0}
+.band{padding:clamp(28px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:var(--plum);color:#f6efff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(36px,6vw,64px);font-weight:800;text-wrap:balance}
+.hero p.lead{font-size:clamp(18px,2vw,21px);color:#d9cdf0;margin:18px 0 26px;max-width:34em}
+.beads{display:flex;gap:6px;align-items:center;margin-bottom:22px}
+.beads i{width:18px;height:18px;border-radius:50%;display:block;box-shadow:inset -3px -3px 0 rgba(0,0,0,.18)}
+.beads i+i{position:relative}
+.offer{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px}
+.price{font-family:Unbounded,sans-serif;font-size:40px;font-weight:800;white-space:nowrap}
+.price small{display:block;font:600 14px/1.2 Manrope,sans-serif;color:#d9cdf0;letter-spacing:0}
+.buy{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:999px;background:var(--coral);color:#fff;font:800 18px/1 Manrope,sans-serif;text-decoration:none;box-shadow:0 6px 0 #c8323a;transition:transform .12s}
+.buy:hover{transform:translateY(-2px)}
+.buy:active{transform:translateY(3px);box-shadow:0 3px 0 #c8323a}
+.buy:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
+.note{font-size:14px;color:#bfb0dc;margin-top:14px}
+.phone{justify-self:center;width:min(100%,330px);aspect-ratio:9/16;border-radius:38px;padding:10px;background:#0d0716;box-shadow:0 0 0 2px #4a3466,0 30px 60px rgba(0,0,0,.45)}
+.phone video{width:100%;height:100%;object-fit:cover;border-radius:30px;display:block;background:#140c22}
+.sec h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:22px;text-wrap:balance}
+.lessons{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.lessons li{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.lessons .dot{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:800 17px Unbounded,sans-serif;color:#1d1330}
+.lessons h3{font-size:18px;margin:4px 0 6px;font-weight:600}
+.lessons p{margin:0;color:var(--soft);font-size:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.facts{display:grid;gap:12px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 22px}
+.fact b{font-family:Unbounded,sans-serif;font-size:28px;display:block;line-height:1.1}
+.fact span{color:var(--soft);font-size:16px}
+.who p{margin:0 0 12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:800;min-height:28px}
+details p{margin:10px 0 0;color:var(--soft)}
+.final{background:var(--plum);color:#f6efff;text-align:center}
+.final h2{font-size:clamp(28px,4vw,44px);margin-bottom:12px}
+.final p{color:#d9cdf0;margin:0 auto 26px;max-width:36em}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);text-align:center}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.phone{width:min(62vw,260px);order:2}.hero .txt{display:contents}.hero .head{order:1}.hero .offerbox{order:3}.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.buy{transition:none}}
+</style>
+</head>
+<body>
+<section class="band hero">
+ <div class="wrap">
+  <div class="txt">
+   <div class="head">
+    <div class="beads" aria-hidden="true"><i style="background:#ef5350"></i><i style="background:#ffa726"></i><i style="background:#ffee58"></i><i style="background:#66bb6a"></i><i style="background:#26c6da"></i><i style="background:#4285f4"></i><i style="background:#ab47bc"></i><i style="background:#ec407a"></i></div>
+    <h1>Белок без мифов: от солнца до вашей клетки</h1>
+    <p class="lead">Мини-курс о том, что на самом деле происходит с белком в организме: откуда он берётся, как разбирается на аминокислоты, куда девается лишний и сколько его нужно по данным исследований.</p>
+   </div>
+   <div class="offerbox">
+    <div class="offer">
+     <div class="price">£3<small>по цене чашки кофе</small></div>
+     <a class="buy" id="buy" href="#">Купить курс</a>
+    </div>
+    <p class="note">6 уроков · анимации · доступ сразу после оплаты</p>
+   </div>
+  </div>
+  <div class="phone"><video src="belok.mp4" poster="poster.jpg" autoplay muted loop playsinline aria-label="Анимация: белок распадается на аминокислоты и собирается в новый белок"></video></div>
+ </div>
+</section>
+
+<section class="band sec">
+ <div class="wrap">
+  <h2>Что внутри курса</h2>
+  <ul class="lessons" id="lessons"></ul>
+ </div>
+</section>
+
+<section class="band sec">
+ <div class="wrap two">
+  <div>
+   <h2>Вы узнаете, почему «больше белка» не значит «лучше»</h2>
+   <div class="who">
+    <p>Про белок сейчас говорят все, но почти никто не объясняет, как он работает. Этот курс собирает картину целиком: от атома азота в воздухе до белка в ваших мышцах.</p>
+    <p>Без сложных формул и без запугивания. Только биохимия простым языком и цифры из научных исследований со ссылками на источники.</p>
+   </div>
+  </div>
+  <div class="facts">
+   <div class="fact"><b>≈300 г</b><span>белка организм каждый день разбирает и собирает заново, хотя с едой мы получаем намного меньше</span></div>
+   <div class="fact"><b>20</b><span>аминокислот строят все белки тела, 9 из них нужно получать с едой</span></div>
+   <div class="fact"><b>0</b><span>складов для лишнего белка: организм не хранит его про запас, а перерабатывает</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band sec">
+ <div class="wrap">
+  <h2>Частые вопросы</h2>
+  <details><summary>Как я получу курс?</summary><p>Сразу после оплаты вы попадёте на страницу курса. Сохраните ссылку в закладки, чтобы возвращаться к урокам в любое время.</p></details>
+  <details><summary>Курс подходит новичкам?</summary><p>Да. Все термины объясняются по ходу, а сложные процессы показаны в анимациях.</p></details>
+  <details><summary>Это медицинская консультация?</summary><p>Нет. Курс объясняет, как устроен организм. Если у вас есть заболевания, например почек, нормы белка нужно обсуждать с врачом.</p></details>
+  <details><summary>На каком языке курс?</summary><p>На русском.</p></details>
+ </div>
+</section>
+
+<section class="band final">
+ <div class="wrap">
+  <h2>Разберитесь в белке за один вечер</h2>
+  <p>Шесть коротких уроков, которые меняют взгляд на питание.</p>
+  <a class="buy" id="buy2" href="#">Купить за £3</a>
+ </div>
+</section>
+<footer>© Анфиса Хетманова · Курс носит образовательный характер и не заменяет консультацию врача</footer>
+
+<script>
+{
+const BUY_URL = "";
+const L = [
+ ["Что такое белок","Цепочка из аминокислот: 20 видов, 9 незаменимых"],
+ ["Откуда берётся белок","Путь атома азота из воздуха через бактерии и растения к вам"],
+ ["Зачем нужен белок","Мышцы, ферменты, гормоны, антитела, гемоглобин"],
+ ["Путь белка в теле","Как еда разбирается на аминокислоты и собирается в ваш белок. С анимацией"],
+ ["Куда девается лишний белок","Аммиак, печень, мочевина и судьба углеродного скелета"],
+ ["Сколько белка нужно","Нормы по исследованиям и почему 300 г в день возвращаются в пул"]
+];
+const C = ["#ef5350","#ffa726","#ffee58","#66bb6a","#26c6da","#ab47bc"];
+document.getElementById('lessons').innerHTML = L.map((l,i)=>`<li><span class="dot" style="background:${C[i]}">${i+1}</span><div><h3>${l[0]}</h3><p>${l[1]}</p></div></li>`).join('');
+for (const id of ['buy','buy2']) {
+ const a = document.getElementById(id);
+ if (BUY_URL) { a.href = BUY_URL; a.target = "_blank"; a.rel = "noopener"; }
+}
+}
+</script>
+</body>
+</html>
